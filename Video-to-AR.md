@@ -1,5 +1,3 @@
-Here is the edited version of your markdown document:
-
 # Options
 
 1. OpenCV GrabCut
