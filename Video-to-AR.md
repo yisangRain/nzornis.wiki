@@ -1,38 +1,34 @@
+Here is the edited version of your markdown document:
+
 # Options
 
 1. OpenCV GrabCut
-2. MediaPipe segmentation
+2. MediaPipe Segmentation
 3. Segment Anything Model (SAM)
 
 ## Chosen: OpenCV GrabCut
 
-Spike was done for the other two ML based options.
-MediaPipe resulted in similar output compared to the GrabCut algorithm performed at 3 iterations. MediaPipe solution was more susceptible to the video noises (i.e. rain, snow, or dust) compared to the GrabCut.
-SAM performed the best when it came to the segmentation results. However, no suitable documentation was found to implement the model into the project in reasonable time. Therefore, SAM was not chosen as the segmentation method.
+Spike testing was performed for the other two ML-based options. MediaPipe produced similar output compared to the GrabCut algorithm performed at 3 iterations. However, MediaPipe was more susceptible to video noise (e.g., rain, snow, or dust) compared to GrabCut. SAM achieved the best segmentation results but was not chosen due to the lack of suitable documentation for timely implementation in the project.
 
 # Converting to AR
 
-The AR object can exist as either flat 2D or full 3D object within Unity AR.
-Yet, it requires full 360 degree scanning of the target object to create 3D model for 3D AR. Which is not a feasible option when the target subjects are wild animals. Possible options for full 3D includes using pre-built Blender (or similar) model, or wrapping the archetype 3D model with the extracted subject texture from the video. Both are not researched due to obvious heavy overhead work required to implement the option. (i.e. must build model per bird archetype, and rig the skeleton).
+The AR object can exist as either a flat 2D or full 3D object within Unity AR. Creating a 3D model for 3D AR requires a full 360-degree scan of the target object, which is not feasible for wild animals. Possible options for 3D include using pre-built models from Blender (or similar software) or wrapping an archetype 3D model with the extracted subject texture from the video. These options were not researched due to the significant overhead required (e.g., building a model for each bird archetype and rigging the skeleton).
 
-Thus 2D video with the main subject segmented is chosen as the method
+Therefore, a 2D video with the main subject segmented was chosen as the method.
 
-## Removing background
-Background needs to be removed from the source video - thus GrabCut algorithm was used to create a new video from the source with all of the background pixels replaced with RGB green (0, 255, 0). This bright green pixels are then turned transparent using the Chroma-key shader within Unity.
+## Removing Background
 
-### Shader options
-* Alpha is black
-* Chroma-key
+The background needs to be removed from the source video. The GrabCut algorithm was used to create a new video from the source, replacing all background pixels with RGB green (0, 255, 0). These bright green pixels are then turned transparent using the Chroma-key shader within Unity.
 
-'Alpha is black' option refers to a shader that takes all black pixels RGB (0,0,0) and turns them transparent. This shader was trialed and decided not suitable for the purpose of the project. Shadows and black-colouring of the birds were affected as well.
+### Shader Options
 
-Chroma-key shader gave most reliable results. Despite the prior worry, the shader did not eat through the green-coloured birds (i.e. Kea).
+- Alpha is Black
+- Chroma-key
 
-### Other thoughts
-Maybe chroma-key shader could be applied dynamically with different base colours depending on the average colour of the video.
-i.e. if average colour is green, apply segmentation mask to change all background into red pixels. Then apply chroma-key red shader.
+The 'Alpha is Black' option refers to a shader that makes all black pixels RGB (0,0,0) transparent. This shader was tested but found unsuitable as it affected shadows and the black coloring of the birds.
 
+The Chroma-key shader provided the most reliable results. Despite initial concerns, the shader did not affect green-colored birds (e.g., Kea).
 
+### Other Thoughts
 
-
-
+A dynamic application of the Chroma-key shader could be considered, with different base colors depending on the average color of the video. For example, if the average color is green, apply a segmentation mask to change all background pixels to red, then apply a Chroma-key red shader.
