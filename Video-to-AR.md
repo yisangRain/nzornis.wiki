@@ -2,7 +2,7 @@
 
 1. OpenCV GrabCut
 2. MediaPipe segmentation
-3 Segment Anything Model (SAM)
+3. Segment Anything Model (SAM)
 
 ## Chosen: OpenCV GrabCut
 
