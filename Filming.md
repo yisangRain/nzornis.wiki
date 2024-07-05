@@ -22,7 +22,7 @@ Most reliable option if the runtime issue with the Android devices can be resolv
 
 ## Method 3: Use FFMPEG to write images into a video
 - Extract texture from the RawImage object from Unity, and encode each frame's texture into a video using FFMPEG
-
+- to use FFMPEG, must save each frame into an image and then use it to encode into video
 Testing https://github.com/tanersener/mobile-ffmpeg/wiki/Using-MobileFFmpeg-in-Unity
 
 ## Method 4: Develop a FFMPEG wrapper to use with the NZOrnis
