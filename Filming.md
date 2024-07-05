@@ -8,15 +8,22 @@ Results in the best video quality. Yet it is difficult to extract device movemen
 ## Method 2: Use OpenCV to write images into a video
 - Extract texture from the RawImage object from Unity, and encode each frame's texture into a video using OpenCV VideoWriter
 - Uses EMGU | OpenCVSharp4
-- Requires runtime dll for Android
+- Requires runtime dll for Android - which does not exist for OpenCVsharp4
 
-Most reliable option if the runtime issue with the Android devices can be resolved
-Cannot use EMGU due to paywall
+Most reliable option if the runtime issue with the Android devices can be resolved. Cannot use EMGU due to paywall.
+
+### To use OpenCVSharp4 with Unity Windows (or Linux, or iOS):
+1. Install NuGetForUnity asset on Unity editor
+2. Get OpenCVSharp4 NuGet
+3. Get Runtime for the target platform
+4. if .dll missing, download the full package from https://github.com/shimat/opencvsharp and take .dll from the extracted package.
+5. Paste the .dll into the Assets/Plugins
+6. Might need H264 encoder as well: https://github.com/cisco/openh264/releases
 
 ## Method 3: Use FFMPEG to write images into a video
 - Extract texture from the RawImage object from Unity, and encode each frame's texture into a video using FFMPEG
 
-Could not find suitable NuGet package to use with Android + Unity + C#
+Testing https://github.com/tanersener/mobile-ffmpeg/wiki/Using-MobileFFmpeg-in-Unity
 
 ## Method 4: Develop a FFMPEG wrapper to use with the NZOrnis
 - DIY option
