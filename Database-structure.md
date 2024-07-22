@@ -1,6 +1,7 @@
 # Database structure
 
-![drawSQL-image-export-2024-07-21](https://github.com/user-attachments/assets/58c59533-8e34-4327-b8ae-5d2fc944d45e)
+![drawSQL-image-export-2024-07-22](https://github.com/user-attachments/assets/8dfe8b60-b128-4772-8834-c5e08af7dd2a)
+
 
 ## Note
 For the development, only a few number of admin accounts will be made and persisted.
