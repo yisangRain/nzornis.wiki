@@ -1,6 +1,7 @@
 # Database structure
 
-![drawSQL-image-export-2024-07-22 (1)](https://github.com/user-attachments/assets/ba357d98-5954-4192-9fd7-ff32bc9c3d98)
+
+![drawSQL-image-export-2024-07-23](https://github.com/user-attachments/assets/e837d87f-592d-4629-a8da-ab86c29ee217)
 
 
 
