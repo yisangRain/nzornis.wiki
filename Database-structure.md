@@ -11,3 +11,6 @@
 For the development, only a few number of admin accounts will be made and persisted.
 No security implementations i.e. password hashing will be made.
 
+## Future notes
+
+Perhaps use [Python Flask](https://flask.palletsprojects.com/en/3.0.x/) framework to structure the server 
